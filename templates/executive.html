@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sentinel-cyber-command-center | Executive Summary</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/command-center.css?v={{ static_version }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">SX</div>
+                <div>
+                    <p class="brand-title">sentinel-cyber-command-center</p>
+                    <p class="brand-sub">Executive Center</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <a class="menu-item" href="/">Operations</a>
+                <a class="menu-item" href="/cases">Cases</a>
+                <a class="menu-item" href="/siem-studio">SIEM Studio</a>
+                <a class="menu-item active" href="/executive">Executive</a>
+                <a class="menu-item" href="/archives">Archives</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h1>Executive Summary</h1>
+                    <p class="muted">Vue synthese des risques, ROI et priorites de correction</p>
+                </div>
+            </header>
+
+            <section class="kpi-row">
+                <article class="kpi">
+                    <p>Risk Score</p>
+                    <h2 id="exec-risk">0</h2>
+                    <small>Global posture</small>
+                </article>
+                <article class="kpi">
+                    <p>Assets</p>
+                    <h2 id="exec-assets">0</h2>
+                    <small>Coverage</small>
+                </article>
+                <article class="kpi">
+                    <p>Open Findings</p>
+                    <h2 id="exec-findings">0</h2>
+                    <small>Backlog</small>
+                </article>
+                <article class="kpi accent">
+                    <p>ROI Estimate</p>
+                    <h2 id="exec-roi">0</h2>
+                    <small>Estimated value</small>
+                </article>
+                <article class="kpi">
+                    <p>SLA Breach</p>
+                    <h2 id="exec-sla">0</h2>
+                    <small>Overdue findings</small>
+                </article>
+                <article class="kpi">
+                    <p>MTTR</p>
+                    <h2 id="exec-mttr">0h</h2>
+                    <small>Remediation speed</small>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Risk Breakdown</h3>
+                        <span>Open findings</span>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="exec-risk-chart"></canvas>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Top Findings</h3>
+                        <span>Top 5</span>
+                    </div>
+                    <div id="exec-top-findings" class="list"></div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Recommended Actions</h3>
+                        <span>30 days</span>
+                    </div>
+                    <div class="list">
+                        <div class="list-item">Reduce internet exposure for critical services.</div>
+                        <div class="list-item">Patch high-risk findings on business-critical assets.</div>
+                        <div class="list-item">Enforce weekly SLA review for unresolved findings.</div>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Exports</h3>
+                        <span>CSV</span>
+                    </div>
+                    <div class="list">
+                        <a class="menu-item" href="/api/export/findings.csv">Export findings</a>
+                        <a class="menu-item" href="/api/export/assets.csv">Export assets</a>
+                        <a class="menu-item" href="/api/export/audit.csv">Export audit</a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/executive.js?v={{ static_version }}"></script>
+</body>
+</html>

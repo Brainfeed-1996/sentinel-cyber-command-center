@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sentinel-cyber-command-center | SIEM Studio</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/command-center.css?v={{ static_version }}">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">SX</div>
+                <div>
+                    <p class="brand-title">sentinel-cyber-command-center</p>
+                    <p class="brand-sub">SIEM Studio</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <a class="menu-item" href="/">Operations</a>
+                <a class="menu-item" href="/cases">Cases</a>
+                <a class="menu-item active" href="/siem-studio">SIEM Studio</a>
+                <a class="menu-item" href="/executive">Executive</a>
+                <a class="menu-item" href="/archives">Archives</a>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h1>SIEM Studio</h1>
+                    <p class="muted">Connecteurs, mapping de champs et simulation de regles</p>
+                </div>
+            </header>
+
+            <section class="panel" style="margin-bottom: 12px;">
+                <div class="panel-head">
+                    <h3>API Context</h3>
+                    <span>Required for write/test</span>
+                </div>
+                <div class="scan-row">
+                    <input id="ctx-api-key" type="text" placeholder="x-api-key">
+                    <input id="ctx-tenant" type="text" placeholder="x-tenant-id (default)">
+                    <button class="btn" id="btn-ctx-save">Save</button>
+                </div>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Connectors</h3>
+                        <span>Available integrations</span>
+                    </div>
+                    <div id="connector-list" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Connector Editor</h3>
+                        <span>Field mapping</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="connector-id" type="number" placeholder="Connector ID (optional)">
+                        <input id="connector-name" type="text" placeholder="Connector name">
+                        <input id="connector-provider" type="text" placeholder="Provider: splunk/elastic/generic">
+                        <textarea id="connector-mapping" rows="6" placeholder='{"src_ip":"source.ip","event_type":"event.type","message":"message"}'></textarea>
+                        <button class="btn" id="btn-save-connector">Save Connector</button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Detection Rules</h3>
+                        <span>Enabled rules</span>
+                    </div>
+                    <div id="rules-list" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Create Rule</h3>
+                        <span>Simple query language</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="rule-name" type="text" placeholder="Rule name">
+                        <input id="rule-severity" type="text" placeholder="Severity: critical/high/medium/low">
+                        <input id="rule-source" type="text" placeholder="Source type: siem">
+                        <textarea id="rule-query" rows="4" placeholder="event_type == 'auth_fail' and message contains 'admin'"></textarea>
+                        <button class="btn" id="btn-save-rule">Save Rule</button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Single Event Test</h3>
+                        <span>Rule match check</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="test-connector-id" type="number" placeholder="Connector ID (optional)">
+                        <textarea id="test-event" rows="6" placeholder='{"source":{"ip":"10.0.0.5"},"event":{"type":"auth_fail"},"message":"admin failed login"}'></textarea>
+                        <button class="btn" id="btn-test-single">Run Single Test</button>
+                    </div>
+                    <div id="single-output" class="terminal"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Multi-Events Simulation</h3>
+                        <span>Batch scenario</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="sim-connector-id" type="number" placeholder="Connector ID (optional)">
+                        <textarea id="sim-events" rows="8" placeholder='[{"event":{"type":"auth_fail"},"message":"admin failed"},{"event":{"type":"lateral_move"},"message":"psexec detected"}]'></textarea>
+                        <button class="btn" id="btn-test-batch">Run Batch Simulation</button>
+                    </div>
+                    <div id="batch-output" class="terminal"></div>
+                </article>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/siem_studio.js?v={{ static_version }}"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sentinel-cyber-command-center | Archives</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/command-center.css?v={{ static_version }}">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">SX</div>
+                <div>
+                    <p class="brand-title">sentinel-cyber-command-center</p>
+                    <p class="brand-sub">Scan Archives</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <a class="menu-item" href="/">Operations</a>
+                <a class="menu-item" href="/cases">Cases</a>
+                <a class="menu-item" href="/siem-studio">SIEM Studio</a>
+                <a class="menu-item" href="/executive">Executive</a>
+                <a class="menu-item active" href="/archives">Archives</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h1>Scan Archives</h1>
+                    <p class="muted">{{ history|length }} scans enregistres</p>
+                </div>
+            </header>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h3>History</h3>
+                    <span>Latest first</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Target</th>
+                                <th>Ports</th>
+                                <th>Date</th>
+                                <th>Report</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for scan in history %}
+                            <tr>
+                                <td>{{ scan.target }}</td>
+                                <td>{{ scan.ports }}</td>
+                                <td>{{ scan.ts }}</td>
+                                <td><a class="menu-item" href="/download-report/{{ scan.id }}">PDF</a></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4">No scan data available.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+sentinel-cyber-command-center Proprietary License v1.0
+
+Copyright (c) 2026 Olivier Robert
+All rights reserved.
+
+1. Definitions
+
+"Software" means the source code, binaries, documentation, assets, and any related files in this repository.
+"Licensor" means Olivier Robert.
+"You" means any person or entity using the Software.
+"Commercial Use" means any use intended for commercial advantage or monetary compensation, including without limitation:
+- selling, licensing, sublicensing, hosting, or offering the Software as a service;
+- integrating the Software into paid products or services;
+- internal use by a for-profit organization in production operations;
+- consulting, managed services, or resale built on the Software.
+
+2. License Grant (Limited, Revocable)
+
+Subject to full compliance with this License, the Licensor grants You a limited, non-exclusive, non-transferable, revocable license to:
+- view and run the Software for personal, academic, and internal non-commercial evaluation purposes only.
+
+No ownership rights are transferred.
+
+3. Restrictions
+
+You may NOT, without prior written authorization from the Licensor:
+- use the Software for any Commercial Use;
+- sell, lease, sublicense, distribute, publish, or otherwise transfer the Software;
+- offer the Software as SaaS, hosted service, managed service, or API product;
+- create derivative works for distribution or commercial deployment;
+- remove or alter copyright, trademark, attribution, or legal notices;
+- claim the Software as Your own work, in whole or in part.
+
+4. Commercial Licensing
+
+Any Commercial Use requires a separate written commercial license signed by the Licensor.
+For commercial licensing requests, contact the Licensor directly.
+
+5. Intellectual Property
+
+The Software and all intellectual property rights remain the sole property of the Licensor.
+
+6. No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+7. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR THIS LICENSE.
+
+8. Termination
+
+Any breach of this License automatically terminates Your rights under this License.
+Upon termination, You must immediately cease all use and delete all copies of the Software in Your possession or control.
+
+9. Governing Law
+
+This License is governed by the laws applicable in the Licensor's jurisdiction, without regard to conflict-of-law principles.
+
+10. Entire Agreement
+
+This License is the entire agreement for use of the Software, unless superseded by a written commercial agreement signed by the Licensor.

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual env
+venv/
+.venv/
+
+# Env and secrets
+.env
+.env.*
+
+# Local database and logs
+*.db
+*.db-shm
+*.db-wal
+logs/
+app/logs/
+data/
+app/data/
+
+# Build and tooling
+.dist/
+.qodo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

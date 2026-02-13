@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sentinel-cyber-command-center | Case Management</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/command-center.css?v={{ static_version }}">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">SX</div>
+                <div>
+                    <p class="brand-title">sentinel-cyber-command-center</p>
+                    <p class="brand-sub">Case Management</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <a class="menu-item" href="/">Operations</a>
+                <a class="menu-item active" href="/cases">Cases</a>
+                <a class="menu-item" href="/siem-studio">SIEM Studio</a>
+                <a class="menu-item" href="/executive">Executive</a>
+                <a class="menu-item" href="/archives">Archives</a>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h1>Case Management</h1>
+                    <p class="muted">Backlog, SLA, owners et reponse incident</p>
+                </div>
+            </header>
+
+            <section class="panel" style="margin-bottom: 12px;">
+                <div class="panel-head">
+                    <h3>API Context</h3>
+                    <span>Auth headers</span>
+                </div>
+                <div class="scan-row">
+                    <input id="ctx-api-key" type="text" placeholder="x-api-key (required for write actions)">
+                    <input id="ctx-tenant" type="text" placeholder="x-tenant-id (default)">
+                    <button class="btn" id="btn-ctx-save">Save</button>
+                </div>
+            </section>
+
+            <section class="kpi-row">
+                <article class="kpi"><p>Backlog</p><h2 id="case-backlog">0</h2><small>Open + in progress</small></article>
+                <article class="kpi"><p>Assigned</p><h2 id="case-assigned">0</h2><small>Owned findings</small></article>
+                <article class="kpi"><p>Critical Open</p><h2 id="case-critical">0</h2><small>Priority 1</small></article>
+                <article class="kpi accent"><p>SLA Breach</p><h2 id="case-sla">0</h2><small>Past due findings</small></article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Findings Queue</h3>
+                        <span>Top risk first</span>
+                    </div>
+                    <div id="cases-findings" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Update Finding</h3>
+                        <span>Workflow</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="f-id" type="number" placeholder="Finding ID">
+                        <input id="f-assignee" type="text" placeholder="Assignee (ex: analyst1)">
+                        <select id="f-status">
+                            <option value="open">open</option>
+                            <option value="in_progress">in_progress</option>
+                            <option value="resolved">resolved</option>
+                            <option value="accepted_risk">accepted_risk</option>
+                        </select>
+                        <select id="f-severity">
+                            <option value="critical">critical</option>
+                            <option value="high">high</option>
+                            <option value="medium" selected>medium</option>
+                            <option value="low">low</option>
+                        </select>
+                        <button class="btn" id="btn-update">Apply Update</button>
+                        <button class="btn" id="btn-incident">Promote To Incident</button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Investigation Notes</h3>
+                        <span>Per finding</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="n-id" type="number" placeholder="Finding ID">
+                        <input id="n-author" type="text" placeholder="Author">
+                        <textarea id="n-note" rows="4" placeholder="Investigation update"></textarea>
+                        <button class="btn" id="btn-note">Add Note</button>
+                    </div>
+                    <div id="case-notes" class="terminal"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Playbooks</h3>
+                        <span>Response catalog</span>
+                    </div>
+                    <div id="case-playbooks" class="list"></div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Incident Timeline</h3>
+                        <span>Evidence and decisions</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="i-id" type="number" placeholder="Incident ID">
+                        <select id="i-type">
+                            <option value="evidence">evidence</option>
+                            <option value="decision">decision</option>
+                            <option value="action">action</option>
+                            <option value="note">note</option>
+                        </select>
+                        <input id="i-author" type="text" placeholder="Author">
+                        <textarea id="i-details" rows="3" placeholder="Timeline entry"></textarea>
+                        <button class="btn" id="btn-incident-event">Add Timeline Event</button>
+                    </div>
+                    <div id="incident-timeline" class="terminal"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>SLA Policy</h3>
+                        <span>Per severity</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="sla-critical" type="number" placeholder="critical hours">
+                        <input id="sla-high" type="number" placeholder="high hours">
+                        <input id="sla-medium" type="number" placeholder="medium hours">
+                        <input id="sla-low" type="number" placeholder="low hours">
+                        <button class="btn" id="btn-sla-save">Save SLA Policy</button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>SIEM Connector</h3>
+                        <span>Mapping</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="siem-name" type="text" placeholder="Connector name">
+                        <input id="siem-provider" type="text" placeholder="Provider (splunk/elastic/generic)">
+                        <textarea id="siem-mapping" rows="4" placeholder='{"src_ip":"source.ip","event_type":"event.type","message":"message"}'></textarea>
+                        <button class="btn" id="btn-siem-save">Save Connector</button>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Rule Test</h3>
+                        <span>Detection simulation</span>
+                    </div>
+                    <div class="scan-box">
+                        <input id="siem-connector-id" type="number" placeholder="Connector ID (optional)">
+                        <textarea id="siem-event" rows="4" placeholder='{"source":{"ip":"10.0.0.5"},"event":{"type":"auth_fail"},"message":"failed login"}'></textarea>
+                        <button class="btn" id="btn-siem-test">Run Rule Test</button>
+                    </div>
+                    <div id="siem-test-output" class="terminal"></div>
+                </article>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/cases.js?v={{ static_version }}"></script>
+</body>
+</html>

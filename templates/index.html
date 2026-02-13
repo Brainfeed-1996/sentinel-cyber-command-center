@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sentinel-cyber-command-center | Command Center</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/command-center.css?v={{ static_version }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">SX</div>
+                <div>
+                    <p class="brand-title">sentinel-cyber-command-center</p>
+                    <p class="brand-sub">Cyber Command Center</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <a class="menu-item active" href="/">Operations</a>
+                <a class="menu-item" href="/cases">Cases</a>
+                <a class="menu-item" href="/siem-studio">SIEM Studio</a>
+                <a class="menu-item" href="/executive">Executive</a>
+                <a class="menu-item" href="/archives">Archives</a>
+                <a class="menu-item" href="/api/export/findings.csv">Export Findings</a>
+                <a class="menu-item" href="/api/export/assets.csv">Export Assets</a>
+            </nav>
+            <div class="sidebar-card">
+                <p class="eyebrow">Live Ingest</p>
+                <p class="muted">Nmap XML, agents, SIEM events</p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h1>Security Operations</h1>
+                    <p class="muted">Supervision temps reel, priorisation risque, inventaire actif</p>
+                </div>
+                <div class="status">
+                    <span class="dot"></span>
+                    <span>SOC Live</span>
+                </div>
+            </header>
+
+            <section class="kpi-row">
+                <article class="kpi">
+                    <p>Risk Score</p>
+                    <h2 id="kpi-risk">0</h2>
+                    <small>Global risk posture</small>
+                </article>
+                <article class="kpi">
+                    <p>Assets</p>
+                    <h2 id="kpi-assets">0</h2>
+                    <small>Inventoried assets</small>
+                </article>
+                <article class="kpi">
+                    <p>Findings Open</p>
+                    <h2 id="kpi-findings">0</h2>
+                    <small>Unresolved findings</small>
+                </article>
+                <article class="kpi">
+                    <p>Incidents</p>
+                    <h2 id="kpi-incidents">0</h2>
+                    <small>Open incidents</small>
+                </article>
+                <article class="kpi accent">
+                    <p>ROI Estimate</p>
+                    <h2 id="kpi-roi">0</h2>
+                    <small>Estimated annualized gain</small>
+                </article>
+                <article class="kpi">
+                    <p>SLA Breach</p>
+                    <h2 id="kpi-sla">0</h2>
+                    <small>Open overdue findings</small>
+                </article>
+                <article class="kpi">
+                    <p>MTTR</p>
+                    <h2 id="kpi-mttr">0h</h2>
+                    <small>Mean time to remediate</small>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Threat Activity</h3>
+                        <span>14 days</span>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="threatChart"></canvas>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Risk Breakdown</h3>
+                        <span>Open findings</span>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Active Findings</h3>
+                        <span>Prioritized</span>
+                    </div>
+                    <div id="findings-list" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Live Telemetry</h3>
+                        <span>Host metrics</span>
+                    </div>
+                    <div class="telemetry">
+                        <div class="telemetry-item"><span>CPU</span><strong id="telemetry-cpu">0%</strong></div>
+                        <div class="telemetry-item"><span>RAM</span><strong id="telemetry-ram">0%</strong></div>
+                        <div class="telemetry-item"><span>Threat</span><strong id="telemetry-threat">0%</strong></div>
+                        <div class="telemetry-item"><span>Findings</span><strong id="telemetry-findings">0</strong></div>
+                        <div class="telemetry-item"><span>Incidents</span><strong id="telemetry-incidents">0</strong></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Incident Feed</h3>
+                        <span>Operations</span>
+                    </div>
+                    <div id="incident-list" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Secure Scan</h3>
+                        <span>Authorized target</span>
+                    </div>
+                    <div class="scan-box">
+                        <div class="scan-row">
+                            <input type="text" id="target-ip" placeholder="192.168.1.10">
+                            <button class="btn" onclick="startScan()">Scan</button>
+                        </div>
+                        <div id="scan-log" class="terminal"></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid two-one">
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Asset Inventory</h3>
+                        <span>Last seen</span>
+                    </div>
+                    <div id="assets-list" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Audit Stream</h3>
+                        <span>Realtime</span>
+                    </div>
+                    <div id="audit-stream" class="terminal"></div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js?v={{ static_version }}"></script>
+</body>
+</html>
